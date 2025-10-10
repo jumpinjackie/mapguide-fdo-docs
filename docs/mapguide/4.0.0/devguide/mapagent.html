@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>The Map Agent &#8212; MapGuide Developer&#39;s Guide</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinxdoc.css" />
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced MapGuide Topics" href="mapguide_advanced.html" />
+    <link rel="prev" title="Fusion" href="fusion.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="mapguide_advanced.html" title="Advanced MapGuide Topics"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="fusion.html" title="Fusion"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">MapGuide Developer&#39;s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">The Map Agent</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="the-map-agent">
+<h1>The Map Agent<a class="headerlink" href="#the-map-agent" title="Permalink to this heading">¶</a></h1>
+<p>The MapGuide API is only accessible from the web tier, and only communicates with the server tier. Client applications like the AJAX viewer do not use the MapGuide API to communicate with the MapGuide Server, instead they communicate with the MapGuide Server through a subset of the MapGuide API exposed by the <cite>mapagent</cite> over the standard http protocol.</p>
+<p>When the AJAX viewer renders a map, it is not using the <a class="reference internal" href="custom_output.html#rendering-service"><span class="std std-ref">Rendering Service</span></a> of the MapGuide API to do this. It is issuing a basic HTTP request to the mapagent to do this.</p>
+<p>The mapagent, exposes a pretty large set of the MapGuide API over http, that is available for client consumption. The only pieces of the MapGuide API that are not exposed are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><dl class="simple">
+<dt>Feature Service API that involve updating/inserting data and transactions</dt><dd><ul>
+<li><p>UpdateFeatures</p></li>
+<li><p>ApplySchema</p></li>
+<li><p>BeginTransaction</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</div></blockquote>
+<p>Because this functionality is exposed over http, you can programmatically communicate with the mapagent by making http requests to the mapagent url.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The mapagent URL is generally <cite>http://yourservername:port/mapguide/mapagent/mapagent.fcgi</cite>. On a default Apache installation, this port number is usually 8008</p>
+</div>
+<p>Unlike the MapGuide API, you can use any language that supports making http requests. In this respects, using the mapagent is a more flexible approach.</p>
+<p>For a strongly-typed client service interface to the mapagent, you can use the <a class="reference internal" href="supplemental_development.html#maestroapi"><span class="std std-ref">Maestro API</span></a>.</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html">
+              <img class="logo" src="_static/mgos.gif" alt="Logo"/>
+            </a></p>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="fusion.html"
+                          title="previous chapter">Fusion</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="mapguide_advanced.html"
+                          title="next chapter">Advanced MapGuide Topics</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/mapagent.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="mapguide_advanced.html" title="Advanced MapGuide Topics"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="fusion.html" title="Fusion"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">MapGuide Developer&#39;s Guide</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">The Map Agent</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2011, Open Source Geospatial Foundation.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.1.3.
+    </div>
+  </body>
+</html>
